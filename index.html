@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>For Pitty 💖</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            font-family: 'Comic Sans MS', cursive;
+            background: linear-gradient(135deg, #ff9ec4, #ffd6ec);
+            overflow: hidden;
+        }
+
+        h1 {
+            margin-top: 30px;
+            color: white;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Beruang */
+        .bear {
+            font-size: 120px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Pertanyaan */
+        .question {
+            font-size: 28px;
+            margin-top: 20px;
+            color: white;
+        }
+
+        /* Tombol YES */
+        .yes-btn {
+            margin-top: 20px;
+            padding: 15px 35px;
+            font-size: 20px;
+            border: none;
+            border-radius: 40px;
+            background: #ff4f8b;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.15);
+            background: #ff2f78;
+        }
+
+        /* Amplop */
+        .envelope {
+            margin: 40px auto;
+            width: 220px;
+            height: 140px;
+            background: #ff6fa5;
+            position: relative;
+            border-radius: 10px;
+            cursor: pointer;
+            display: none;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .envelope:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-left: 110px solid transparent;
+            border-right: 110px solid transparent;
+            border-top: 80px solid #ff4f8b;
+        }
+
+        .heart {
+            position: absolute;
+            top: 50px;
+            left: 0;
+            right: 0;
+            font-size: 35px;
+            color: white;
+        }
+
+        /* Surat */
+        .letter {
+            width: 280px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            position: absolute;
+            left: -30px;
+            top: 10px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.6s;
+            font-size: 14px;
+            text-align: left;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            max-height: 300px;
+            overflow: auto;
+        }
+
+        .envelope.open .letter {
+            opacity: 1;
+            transform: translateY(-170px);
+        }
+
+        /* Hati jatuh */
+        .falling-heart {
+            position: absolute;
+            top: -10px;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Happy Valentine 💕</h1>
+    <div class="bear">🐻💖</div>
+
+    <div class="question">Will You Be My Valentine, Pitty? 💌</div>
+    <button class="yes-btn" onclick="showEnvelope()">YES 💕</button>
+
+    <div class="envelope" id="envelope" onclick="openLetter(this)">
+        <div class="heart">❤️</div>
+        <div class="letter">
+            <div id="typedText"></div>
+        </div>
+    </div>
+
+    <script>
+
+        const message = `
+aloooo Pitty 💖
+
+Selamat Hari Valentine yaa!
+Dari sekian banyak hal manis di dunia ini,
+kamu tetap yang paling manis dalam hidupku 
+
+Semoga hari kamu selalu penuh kebahagiaan,
+penuh tawa,
+dan penuh cinta yang hangat seperti pelukan beruang ini 🐻💕
+
+Terima kasih sudah jadi Pitty yang aku kenal.
+Semoga semua impianmu satu per satu tercapai ✨
+
+Dan hari ini...
+bolehkah aku jadi orang yang
+mengucapkan Happy Valentine paling tulus untukmu? 💌💖
+pokoknya boleh awas aja gaboleh
+
+kalo jadi orang jangan cuek cuek napa 
+awas aja ntar kalo masi cuek pas ketemu
+ku cuekin balik kapok
+yaudaa sekali lagi happy valentine ya pit
+buah kedondong didalem batik
+mau dong papmu cantikkk 
+eaaaaaaaaaaaaaa
+`;
+
+        function showEnvelope() {
+            document.getElementById("envelope").style.display = "block";
+        }
+
+        function openLetter(el) {
+            el.classList.toggle("open");
+            typeWriter();
+        }
+
+        let i = 0;
+        function typeWriter() {
+            const speed = 40;
+            if (i < message.length) {
+                document.getElementById("typedText").innerHTML += message.charAt(i);
+                i++;
+                setTimeout(typeWriter, speed);
+            }
+        }
+
+        /* Hati jatuh */
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("falling-heart");
+            heart.innerHTML = "💖";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+            heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+        setInterval(createHeart, 300);
+
+    </script>
+
+</body>
+
+</html>
